@@ -1,0 +1,42 @@
+barcode = [x for x in input().strip("?")]
+while True:
+    try:
+        barcode.extend([x for x in input()])
+    except EOFError:
+        break
+
+count = 0
+matching = True
+for length in range(1, len(barcode)):
+    matching = True
+    instr = barcode[:length]
+
+    for pos in range(length, len(barcode), length):
+        for l in range(length):
+            if pos + l >= len(barcode):
+                matching = True
+                break
+
+            if instr[l] == "?" and barcode[pos+l] != "?":
+                instr[l] = barcode[pos+l]
+                continue
+
+            if barcode[pos+l] == "?":
+                continue
+            
+            if instr[l] != barcode[pos+l]:
+                matching = False
+                break
+
+
+        if not matching:
+            break
+
+    if matching:
+        count += len(instr)
+        break
+
+if not matching:
+    count += len(barcode)
+
+print(count)
